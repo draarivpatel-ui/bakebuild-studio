@@ -14,6 +14,7 @@
   const sub = (a, b) => a.map((v, i) => v - b[i]);
   const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
   const unit = a => { const m = Math.hypot(...a); return m > 0 && Number.isFinite(m) ? a.map(v => v / m) : a.map(() => 0); };
+  const r9 = v => Math.round(v * 1e9) / 1e9;
   const number = v => {
     if (!Number.isFinite(v)) return '0.';
     if (Math.abs(v) >= 1e21) return v.toExponential(6).replace('e', 'E');
@@ -195,9 +196,9 @@
     }
     const triangles = solids.flatMap(s => s.triangles);
     const points = solids.flatMap(s => s.vertices);
-    const min = [0,1,2].map(i => Math.min(...points.map(p => p[i])));
-    const max = [0,1,2].map(i => Math.max(...points.map(p => p[i])));
-    const model = { ...design, units:'mm', solids, triangles, sections, bounds:{min,max}, dimensions:max.map((v,i)=>v-min[i]), holeDiameter:design.type==='keyring'?RULES.holeDiameter:null, volume:signedVolume(triangles) };
+    const min = [0,1,2].map(i => r9(Math.min(...points.map(p => p[i]))));
+    const max = [0,1,2].map(i => r9(Math.max(...points.map(p => p[i]))));
+    const model = { ...design, units:'mm', solids, triangles, sections, bounds:{min,max}, dimensions:max.map((v,i)=>r9(v-min[i])), holeDiameter:design.type==='keyring'?RULES.holeDiameter:null, volume:r9(signedVolume(triangles)) };
     model.validation = validate(model);
     return model;
   }
@@ -229,7 +230,7 @@
         {rule:'Consistent triangle winding',pass:report.flipped===0,actual:report.flipped}
       );
       if (Number.isFinite(model.volume) && model.triangles.length) {
-        const meshVolume = signedVolume(model.triangles);
+        const meshVolume = r9(signedVolume(model.triangles));
         checks.push({rule:'Reported volume matches mesh',pass:meshVolume>0&&Math.abs(meshVolume-model.volume)<=Math.max(1e-6,Math.abs(meshVolume)*1e-9),actual:meshVolume,reported:model.volume});
       }
     }

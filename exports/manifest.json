@@ -19,19 +19,19 @@
       "type": "cutter",
       "units": "mm",
       "dimensions": [
-        68.76615306181738,
-        69.4063400918451,
+        68.766153062,
+        69.406340092,
         12.7
       ],
       "bounds": {
         "min": [
-          -31.35421710998559,
-          -34.703170045922555,
+          -31.35421711,
+          -34.703170046,
           0
         ],
         "max": [
-          37.411935951831786,
-          34.70317004592254,
+          37.411935952,
+          34.703170046,
           12.7
         ]
       },
@@ -56,7 +56,7 @@
         }
       ],
       "holeDiameter": null,
-      "volume": 5771.079012867645,
+      "volume": 5771.079012868,
       "solidCount": 1,
       "triangleCount": 1280,
       "validation": {
@@ -66,8 +66,8 @@
             "rule": "Maximum envelope",
             "pass": true,
             "actual": [
-              68.76615306181738,
-              69.4063400918451,
+              68.766153062,
+              69.406340092,
               12.7
             ],
             "limit": [
@@ -79,7 +79,7 @@
           {
             "rule": "Positive solid volume",
             "pass": true,
-            "actual": 5771.079012867645
+            "actual": 5771.079012868
           },
           {
             "rule": "cutting lip thickness",
@@ -147,8 +147,8 @@
           {
             "rule": "Reported volume matches mesh",
             "pass": true,
-            "actual": 5771.079012867645,
-            "reported": 5771.079012867645
+            "actual": 5771.079012868,
+            "reported": 5771.079012868
           },
           {
             "rule": "Contours are simple polygons",
@@ -176,19 +176,19 @@
       "type": "cutter",
       "units": "mm",
       "dimensions": [
-        71.6378112687315,
-        65.68904610391692,
+        71.637811268,
+        65.689046104,
         12.7
       ],
       "bounds": {
         "min": [
-          -35.81890563436574,
-          -32.84452305195846,
+          -35.818905634,
+          -32.844523052,
           0
         ],
         "max": [
-          35.81890563436575,
-          32.84452305195847,
+          35.818905634,
+          32.844523052,
           12.7
         ]
       },
@@ -213,7 +213,7 @@
         }
       ],
       "holeDiameter": null,
-      "volume": 5804.620702977844,
+      "volume": 5804.620702978,
       "solidCount": 1,
       "triangleCount": 1440,
       "validation": {
@@ -223,8 +223,8 @@
             "rule": "Maximum envelope",
             "pass": true,
             "actual": [
-              71.6378112687315,
-              65.68904610391692,
+              71.637811268,
+              65.689046104,
               12.7
             ],
             "limit": [
@@ -236,7 +236,7 @@
           {
             "rule": "Positive solid volume",
             "pass": true,
-            "actual": 5804.620702977844
+            "actual": 5804.620702978
           },
           {
             "rule": "cutting lip thickness",
@@ -304,8 +304,8 @@
           {
             "rule": "Reported volume matches mesh",
             "pass": true,
-            "actual": 5804.620702977844,
-            "reported": 5804.620702977844
+            "actual": 5804.620702978,
+            "reported": 5804.620702978
           },
           {
             "rule": "Contours are simple polygons",
@@ -333,19 +333,19 @@
       "type": "cutter",
       "units": "mm",
       "dimensions": [
-        70.14754193266715,
-        70.0813416494455,
+        70.147541932,
+        70.081341649,
         12.7
       ],
       "bounds": {
         "min": [
-          -35.073770966333576,
-          -36.552216779464,
+          -35.073770966,
+          -36.552216779,
           0
         ],
         "max": [
-          35.073770966333576,
-          33.5291248699815,
+          35.073770966,
+          33.52912487,
           12.7
         ]
       },
@@ -370,7 +370,7 @@
         }
       ],
       "holeDiameter": null,
-      "volume": 5563.64881994725,
+      "volume": 5563.648819947,
       "solidCount": 1,
       "triangleCount": 1280,
       "validation": {
@@ -380,8 +380,8 @@
             "rule": "Maximum envelope",
             "pass": true,
             "actual": [
-              70.14754193266715,
-              70.0813416494455,
+              70.147541932,
+              70.081341649,
               12.7
             ],
             "limit": [
@@ -393,7 +393,7 @@
           {
             "rule": "Positive solid volume",
             "pass": true,
-            "actual": 5563.64881994725
+            "actual": 5563.648819947
           },
           {
             "rule": "cutting lip thickness",
@@ -461,8 +461,8 @@
           {
             "rule": "Reported volume matches mesh",
             "pass": true,
-            "actual": 5563.64881994725,
-            "reported": 5563.64881994725
+            "actual": 5563.648819947,
+            "reported": 5563.648819947
           },
           {
             "rule": "Contours are simple polygons",
@@ -490,19 +490,19 @@
       "type": "keyring",
       "units": "mm",
       "dimensions": [
-        53.68447174222556,
-        55.976126711423845,
+        53.684471742,
+        55.976126712,
         4
       ],
       "bounds": {
         "min": [
-          -23.88447174222556,
-          -27.988063355711922,
+          -23.884471742,
+          -27.988063356,
           0
         ],
         "max": [
           29.8,
-          27.988063355711926,
+          27.988063356,
           4
         ]
       },
@@ -515,7 +515,7 @@
         }
       ],
       "holeDiameter": 6,
-      "volume": 8419.951385633056,
+      "volume": 8419.951385633,
       "solidCount": 1,
       "triangleCount": 512,
       "validation": {
@@ -525,8 +525,8 @@
             "rule": "Maximum envelope",
             "pass": true,
             "actual": [
-              53.68447174222556,
-              55.976126711423845,
+              53.684471742,
+              55.976126712,
               4
             ],
             "limit": [
@@ -538,7 +538,7 @@
           {
             "rule": "Positive solid volume",
             "pass": true,
-            "actual": 8419.951385633056
+            "actual": 8419.951385633
           },
           {
             "rule": "Flat bottom at z = 0",
@@ -588,8 +588,8 @@
           {
             "rule": "Reported volume matches mesh",
             "pass": true,
-            "actual": 8419.951385633056,
-            "reported": 8419.951385633056
+            "actual": 8419.951385633,
+            "reported": 8419.951385633
           },
           {
             "rule": "Contours are simple polygons",
