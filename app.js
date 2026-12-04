@@ -4,6 +4,18 @@ const CAD = globalThis.BakeBuildCAD;
 (() => {
   const canvas=document.getElementById('preview'), ctx=canvas.getContext('2d');
   const select=document.getElementById('design');
+  const judgeButton=document.getElementById('judge-demo');
+  const judgeProof=document.getElementById('judge-proof');
+  const judgeFields={
+    summary:document.getElementById('judge-proof-summary'),
+    model:document.getElementById('judge-model'),
+    geometry:document.getElementById('judge-geometry'),
+    topology:document.getElementById('judge-topology'),
+    print:document.getElementById('judge-print'),
+    integrity:document.getElementById('judge-integrity'),
+    verdict:document.getElementById('judge-verdict')
+  };
+  const JUDGE_SCENARIO=Object.freeze({model:'hex_gear_logic_gate_cutter',nozzle:0.6,material:'PETG',probe:1.2});
   let model, yaw=-0.55, pitch=-0.75, zoom=1, dragging=null;
   for (const d of CAD.DESIGNS) { const option=document.createElement('option'); option.value=d.id; option.textContent=d.name; select.append(option); }
   function transform(p) {
@@ -35,8 +47,54 @@ const CAD = globalThis.BakeBuildCAD;
     for (const check of model.validation.checks) { const li=document.createElement('li'); li.textContent=(check.pass?'✓ ':'✕ ')+check.rule; li.className=check.pass?'pass':'fail'; list.append(li); }
     render();
   }
+  function writeJudge(key,text) { const el=judgeFields[key]; if (el) el.textContent=text; }
+  function syncJudgeLabState(scenario) {
+    const nozzleSel=document.getElementById('lab-nozzle'), matSel=document.getElementById('lab-material'), probeIn=document.getElementById('lab-probe');
+    if (nozzleSel) { nozzleSel.value=String(scenario.nozzle); fire(nozzleSel,'change'); }
+    if (matSel) { matSel.value=scenario.material; fire(matSel,'change'); }
+    if (probeIn) { probeIn.value=String(scenario.probe); fire(probeIn,'input'); fire(probeIn,'change'); }
+  }
+  function runJudgeDemo() {
+    const scenario=JUDGE_SCENARIO;
+    select.value=scenario.model;
+    if (typeof select.dispatchEvent==='function'||typeof select.dispatch==='function') fire(select,'change'); else choose();
+    syncJudgeLabState(scenario);
+    const generated=CAD.generate(scenario.model);
+    const mesh=CAD.manifoldReport(generated.triangles);
+    const vertices=new Set();
+    for (const triangle of generated.triangles) for (const point of triangle) vertices.add(point.map(c=>Math.round(c*1e6)).join(','));
+    const chi=vertices.size-mesh.edges+generated.triangles.length;
+    const lab=globalThis.BakeBuildLab;
+    let probe=null, audit=null, report=null, verified=false;
+    if (lab) {
+      try {
+        probe=lab.probeResult(scenario.model,scenario.nozzle,scenario.probe);
+        audit=lab.auditPayload(scenario);
+        report=audit&&audit.payload&&Array.isArray(audit.payload.models)?audit.payload.models.find(r=>r.id===scenario.model):null;
+        verified=!!(audit&&lab.verifyDigest(audit.payload,audit.digest));
+      } catch (e) { probe=null; audit=null; report=null; verified=false; }
+    }
+    const dims=generated.dimensions.map(n=>n.toFixed(2)).join(' x ');
+    const volume=generated.volume.toFixed(1);
+    const ratio=probe&&Number.isFinite(probe.ratio)?probe.ratio.toFixed(2):null;
+    const mass=report&&report.mass&&Number.isFinite(report.mass[scenario.material])?report.mass[scenario.material]:null;
+    const probeText=probe
+      ?scenario.probe.toFixed(1)+' mm '+probe.kind+' probe on a '+scenario.nozzle.toFixed(1)+' mm nozzle: ratio '+ratio+', '+(probe.printable?'printable':'below threshold')+(mass===null?'':'; '+mass.toFixed(2)+' g '+scenario.material)
+      :'CAD validation '+(generated.validation.pass?'passed':'failed')+'; audit lab unavailable';
+    const topologyPass=mesh.boundary===0&&mesh.nonManifold===0&&mesh.flipped===0&&mesh.degenerate===0&&mesh.nan===0&&chi===0;
+    const demoPass=generated.validation.pass&&topologyPass&&(!probe||probe.printable)&&(!audit||verified);
+    writeJudge('model',generated.name+' ('+generated.type+')');
+    writeJudge('geometry',dims+' mm; '+volume+' mm3; '+generated.triangles.length+' facets');
+    writeJudge('topology','Euler '+chi+'; boundary '+mesh.boundary+'; non-manifold '+mesh.nonManifold+'; flipped '+mesh.flipped+'; degenerate '+mesh.degenerate);
+    writeJudge('print',probeText);
+    writeJudge('integrity',audit?'SHA-256 '+audit.digest.slice(0,16)+'...; verification '+(verified?'passed':'failed'):'Local CAD validation only; audit lab unavailable');
+    writeJudge('verdict',(demoPass?'PASS':'REVIEW')+': '+(demoPass?'watertight geometry, printable probe, and verified audit':'at least one computed check needs review'));
+    writeJudge('summary',generated.name+' generated '+generated.triangles.length+' real facets with '+volume+' mm3 volume and Euler '+chi+' topology. '+(probe?'The '+scenario.probe.toFixed(1)+' mm probe is '+(probe.printable?'printable':'below threshold')+' at ratio '+ratio+'. ':'')+(audit?'The recomputed audit digest verification '+(verified?'passed':'failed')+'.':''));
+    if (judgeProof) judgeProof.className='judge-proof '+(demoPass?'judge-pass':'judge-fail');
+  }
   function download(extension) { const contents=extension==='step'?CAD.toSTEP(model):CAD.toSTL(model); const url=URL.createObjectURL(new Blob([contents],{type:'text/plain;charset=utf-8'})); const a=document.createElement('a'); a.href=url; a.download=model.id+'.'+extension; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); }
   select.addEventListener('change',choose);
+  if (judgeButton) judgeButton.addEventListener('click',runJudgeDemo);
   document.getElementById('reset').addEventListener('click',()=>{yaw=-0.55;pitch=-0.75;zoom=1;render();});
   for (const ext of ['step','stl']) document.getElementById(ext).addEventListener('click',()=>download(ext));
   canvas.addEventListener('pointerdown',e=>{dragging=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});

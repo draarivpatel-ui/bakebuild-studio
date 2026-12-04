@@ -9,14 +9,13 @@ BakeBuild Studio is a zero-dependency browser CAD workbench that turns four smal
 - Live Demo: https://aariv.xyz/bakebuild-studio/
 - Repository: https://github.com/draarivpatel-ui/bakebuild-studio
 
-## 60-second judge demo script
+## 30-second judge demo script
 
-1. **0 to 10 seconds:** Open the live demo. Use the `Design` selector to switch between `Orpheus Circuit Crest`, `Hex Gear Logic Gate`, `Stepcheck Sigma Badge`, and `Orpheus FuseRing`. Point to the model name, millimetre dimensions, and the `All geometry rules pass` status.
-2. **10 to 20 seconds:** Drag the canvas to orbit, scroll to zoom, use the arrow keys and plus or minus keys, then click `Reset view`. The shaded mesh is the real triangle geometry, not a decorative picture.
-3. **20 to 28 seconds:** Click `Download .step` and `Download .stl`, then open the `Download export manifest` link. The browser downloads are generated from the live model and match the checked-in export set.
-4. **28 to 42 seconds:** Scroll to the `Manifold & Tolerance Audit Lab`. Choose a `0.4 mm nozzle` or `0.6 mm nozzle`, switch filament between `PLA`, `PETG`, and `ABS`, and change the probe field. The topology table, mass column, true-millimetre cross-section, and nozzle-ratio chart update together.
-5. **42 to 52 seconds:** Click an `Inspect` button in the comparator table to send a model back to the 3D viewport. Use `Copy share link`; the readonly link field carries a strict `#bbs=` state bookmark for model, nozzle, filament, and probe.
-6. **52 to 60 seconds:** Click `Verify digest`, then `Tamper demo`, then `Run in-page self-tests`. The status line proves the SHA-256 audit payload verifies, catches a one-millimetre mutation, and reports the passing self-test count.
+1. **0 to 5 seconds:** Open the live demo, read the one-sentence problem statement above the fold, and click the 1-click `Run 30s Judge Demo` button once.
+2. **5 to 12 seconds:** Point to the live proof card. It is not static copy: the button selects the Hex Gear Logic Gate stress case, regenerates the real mesh, recomputes its volume, facet count, Euler characteristic, manifold census, nozzle-ratio probe, PETG mass, and SHA-256 audit verification.
+3. **12 to 19 seconds:** Drag the canvas to orbit and scroll to zoom. The viewport is showing the same computed triangle geometry reported in the proof card. Click `Reset view` if time permits.
+4. **19 to 25 seconds:** Scroll to the `Manifold & Tolerance Audit Lab`. The demo has already set the 0.6 mm nozzle, PETG filament, and 1.2 mm probe, so the comparator table, true-millimetre cross-section, ratio chart, and digest are synchronized.
+5. **25 to 30 seconds:** Click `Verify digest` and `Tamper demo`, or download `.step` and `.stl`. The digest verifies the canonical payload, the tamper control catches a one-millimetre mutation, and exports come from the live engine.
 
 ## Inspiration
 

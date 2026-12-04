@@ -8,6 +8,8 @@ Devpost submission: [DEVPOST_SUBMISSION.md](DEVPOST_SUBMISSION.md)
 
 The page also hosts a manifold and tolerance audit lab (`cad-lab.js`): a four-model topology comparator, a nozzle wall-ratio sweep for cutter lips (0.4 to 1.6 mm) and the FuseRing hole (4 to 10 mm), true-millimetre SVG cross-section and ratio charts, and a SHA-256 digest-stamped audit brief exported as JSON, CSV, or Markdown. The lab section stays hidden if `cad-lab.js` is absent. Lab state round-trips through a strict `#bbs=` bookmark hash covering model, nozzle, filament, and probe.
 
+The header includes a 1-click `Run 30s Judge Demo` control. It selects the Hex Gear Logic Gate stress case, synchronizes the audit lab to a 0.6 mm nozzle with PETG and a 1.2 mm probe, and fills an `aria-live` proof card with live computed geometry, topology, printability, mass, and digest-verification results rather than hardcoded numbers.
+
 ## Quick start
 
 From the repository root:
