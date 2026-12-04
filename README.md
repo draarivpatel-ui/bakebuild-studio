@@ -2,6 +2,10 @@
 
 Zero-dependency local CAD workbench for three custom cookie cutters and one Orpheus FuseRing keyring. Serve this directory on any static HTTP host and open `index.html` to rotate/zoom the shaded 3D mesh, inspect dimensions and rule checks, and download STEP or STL. The workbench uses classic scripts, so `index.html` also opens directly from disk (`file://`) with no server. No external network requests, build tools, or third-party packages are needed.
 
+Live workbench: <https://aariv.xyz/bakebuild-studio/>
+Repository: <https://github.com/draarivpatel-ui/bakebuild-studio>
+Devpost submission: [DEVPOST_SUBMISSION.md](DEVPOST_SUBMISSION.md)
+
 The page also hosts a manifold and tolerance audit lab (`cad-lab.js`): a four-model topology comparator, a nozzle wall-ratio sweep for cutter lips (0.4 to 1.6 mm) and the FuseRing hole (4 to 10 mm), true-millimetre SVG cross-section and ratio charts, and a SHA-256 digest-stamped audit brief exported as JSON, CSV, or Markdown. The lab section stays hidden if `cad-lab.js` is absent. Lab state round-trips through a strict `#bbs=` bookmark hash covering model, nozzle, filament, and probe.
 
 ## Quick start
@@ -47,4 +51,4 @@ The 416-test suite passes on Node 26 across seven files:
 | `tests/adversarial.test.js` | Regression tests for the hostile audit: painter-order inversions, hollow validation, offset self-intersection, ESM surface, canvas role, executable bit, STEP exponent case |
 | `tests/cad-lab.test.js` | Audit-lab checks: SHA-256 known-answer vectors and `node:crypto` parity, four-model topology comparator, lip and hole sweeps with printable-ratio gating, strict `#bbs=` codec round trips and hostile rejection, digest parity across JSON/CSV/Markdown exports, tamper detection, and CSV formula escaping |
 
-Compliance gates assert zero em-dashes, zero en-dashes, zero AI disclosures or model names, and zero personal contact details across every shipped text file. See [DEVPOST_UPGRADE.md](DEVPOST_UPGRADE.md) for the project write-up.
+Compliance gates assert zero em-dashes, zero en-dashes, zero AI disclosures or model names, and zero personal contact details across every shipped text file. See [DEVPOST_UPGRADE.md](DEVPOST_UPGRADE.md) for the project write-up and [DEVPOST_SUBMISSION.md](DEVPOST_SUBMISSION.md) for the judge-facing submission.
